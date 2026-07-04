@@ -1,0 +1,70 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: #F5F0E8;
+  color: #1A1A1A;
+  font-family: "Noto Sans SC", "Inter", system-ui, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mondrian-bg {
+  background-color: #F5F0E8;
+  background-image:
+    linear-gradient(rgba(26,26,26,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,26,26,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center center;
+}
+
+.mondrian-border { border: 3px solid #1A1A1A; }
+.mondrian-border-t { border-top: 3px solid #1A1A1A; }
+.mondrian-border-b { border-bottom: 3px solid #1A1A1A; }
+.mondrian-border-l { border-left: 3px solid #1A1A1A; }
+.mondrian-border-r { border-right: 3px solid #1A1A1A; }
+
+.mondrian-block-red { background-color: #E31E24; }
+.mondrian-block-blue { background-color: #1D4F91; }
+.mondrian-block-yellow { background-color: #F5D000; }
+
+a { color: #1A1A1A; text-decoration: none; transition: color 0.2s ease; }
+a:hover { color: #E31E24; }
+
+.prose-mondrian { max-width: 72ch; font-size: 1.0625rem; line-height: 1.85; }
+.prose-mondrian h1 { font-size: 2rem; font-weight: 700; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 3px solid #1A1A1A; }
+.prose-mondrian h2 { font-size: 1.5rem; font-weight: 700; margin: 2rem 0 0.75rem; padding-left: 1rem; border-left: 6px solid #1D4F91; }
+.prose-mondrian h3 { font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+.prose-mondrian p { margin-bottom: 1.25rem; }
+.prose-mondrian a { color: #E31E24; text-decoration: underline; text-underline-offset: 3px; }
+.prose-mondrian code { background: rgba(26,26,26,0.08); padding: 0.15em 0.4em; border-radius: 3px; font-size: 0.9em; font-family: "JetBrains Mono", "Fira Code", monospace; }
+.prose-mondrian pre { background: #1A1A1A; color: #E5E5E5; padding: 1.25rem 1.5rem; border: 3px solid #1A1A1A; overflow-x: auto; font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 0.9rem; margin: 1.5rem 0; }
+.prose-mondrian pre code { background: transparent; padding: 0; font-size: inherit; }
+.prose-mondrian blockquote { border-left: 6px solid #F5D000; padding: 0.75rem 1.25rem; margin: 1.5rem 0; background: rgba(245,208,0,0.08); font-style: italic; }
+.prose-mondrian img { max-width: 100%; height: auto; border: 3px solid #1A1A1A; margin: 1.5rem 0; }
+.prose-mondrian video { max-width: 100%; border: 3px solid #1A1A1A; margin: 1.5rem 0; }
+.prose-mondrian ul, .prose-mondrian ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+.prose-mondrian li { margin-bottom: 0.35rem; }
+.prose-mondrian table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+.prose-mondrian th { background: #1A1A1A; color: #F5F0E8; padding: 0.5rem 0.75rem; text-align: left; font-weight: 600; }
+.prose-mondrian td { padding: 0.5rem 0.75rem; border-bottom: 1px solid rgba(26,26,26,0.15); }
+.prose-mondrian tr:nth-child(even) td { background: rgba(26,26,26,0.03); }
+
+.category-badge { display: inline-block; padding: 0.2em 0.6em; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border: 2px solid #1A1A1A; }
+.category-badge.comfyui { background: #F5D000; color: #1A1A1A; }
+.category-badge.codex { background: #E31E24; color: white; }
+.category-badge.skills { background: #1D4F91; color: white; }
+.category-badge.ai-tools { background: #1A1A1A; color: white; }
+.category-badge.ai-learning { background: white; color: #1A1A1A; }
+
+.tag { display: inline-block; padding: 0.1em 0.5em; font-size: 0.7rem; font-weight: 500; background: white; border: 1px solid rgba(26,26,26,0.2); color: rgba(26,26,26,0.7); }
+.tag:hover { border-color: #1A1A1A; color: #1A1A1A; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #F5F0E8; }
+::-webkit-scrollbar-thumb { background: #1A1A1A; }
+::selection { background: #F5D000; color: #1A1A1A; }

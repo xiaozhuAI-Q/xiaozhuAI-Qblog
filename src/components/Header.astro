@@ -1,0 +1,56 @@
+﻿---
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/category/comfyui", label: "ComfyUI" },
+  { href: "/category/codex", label: "Codex" },
+  { href: "/category/skills", label: "Skills" },
+  { href: "/about", label: "About" },
+];
+---
+
+<header class="mondrian-border-b bg-white sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3 no-underline hover:no-underline group">
+      <div class="grid grid-cols-2 gap-[2px] w-8 h-8 flex-shrink-0">
+        <div class="mondrian-block-red"></div>
+        <div class="mondrian-block-blue"></div>
+        <div class="bg-white mondrian-border" style="border-width:1px"></div>
+        <div class="mondrian-block-yellow"></div>
+      </div>
+      <span class="text-lg font-bold tracking-tight" style="color:#1A1A1A">
+        AI<span style="color:#E31E24">Grid</span>
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1">
+      {navItems.map(item => {
+        const isActive = currentPath === item.href;
+        const cls = isActive
+          ? "px-3 py-2 text-sm font-medium transition-colors bg-mondrian-black text-mondrian-cream"
+          : "px-3 py-2 text-sm font-medium transition-colors text-mondrian-black hover:bg-mondrian-black/5";
+        return <a href={item.href} class={cls}>{item.label}</a>;
+      })}
+    </nav>
+
+    <button class="md:hidden p-2 mondrian-border" aria-label="Menu" id="menu-toggle">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="3" y1="5" x2="17" y2="5" />
+        <line x1="3" y1="10" x2="17" y2="10" />
+        <line x1="3" y1="15" x2="17" y2="15" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-toggle");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const nav = document.querySelector("nav");
+      if (!nav) return;
+      const classes = ["hidden","flex","flex-col","absolute","top-16","left-0","right-0","bg-white","mondrian-border-b","p-4","gap-2"];
+      classes.forEach(c => nav.classList.toggle(c));
+    });
+  }
+</script>

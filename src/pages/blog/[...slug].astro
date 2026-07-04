@@ -1,0 +1,66 @@
+﻿---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const categoryColors: Record<string, string> = {
+  comfyui: "mondrian-block-yellow",
+  codex: "mondrian-block-red",
+  skills: "mondrian-block-blue",
+  "ai-tools": "bg-mondrian-black",
+  "ai-learning": "bg-white",
+};
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="max-w-4xl mx-auto px-6 py-12">
+    <div class="flex items-center gap-3 mb-6">
+      <div class={`${categoryColors[post.data.category] || "bg-mondrian-black"} h-2 w-16`}></div>
+      <span class={`category-badge ${post.data.category}`}>{post.data.category}</span>
+    </div>
+
+    <h1 class="text-3xl md:text-4xl font-bold mb-4 leading-tight">{post.data.title}</h1>
+
+    <div class="flex flex-wrap items-center gap-4 mb-10 text-sm text-mondrian-black/50">
+      <time datetime={post.data.date.toISOString()}>
+        {post.data.date.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" })}
+      </time>
+      {post.data.tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {post.data.tags.map(tag => (<span class="tag">{tag}</span>))}
+        </div>
+      )}
+    </div>
+
+    <div class="flex h-1.5 mb-10">
+      <div class="mondrian-block-red flex-[2]"></div>
+      <div class="mondrian-block-yellow flex-[1]"></div>
+      <div class="mondrian-block-blue flex-[3]"></div>
+    </div>
+
+    <div class="prose-mondrian"><Content /></div>
+
+    <div class="flex h-1.5 mt-12 mb-8">
+      <div class="mondrian-block-yellow flex-[3]"></div>
+      <div class="mondrian-block-red flex-[1]"></div>
+      <div class="mondrian-block-blue flex-[2]"></div>
+    </div>
+
+    <a href="/" class="inline-flex items-center gap-2 text-sm font-medium mondrian-border px-4 py-2 hover:bg-mondrian-black hover:text-white transition-colors">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M10 4 L5 8 L10 12" />
+      </svg>
+      
+    </a>
+  </article>
+</BaseLayout>
