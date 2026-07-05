@@ -11,12 +11,12 @@ const { category } = Astro.params;
 const posts = await getCollection("blog", ({ data }) => !data.draft && data.category === category);
 posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-const categoryMeta: Record<string, { label: string; desc: string; color: string }> = {
-  comfyui: { label: "ComfyUI", desc: "ComfyUI workflow", color: "mondrian-block-yellow" },
-  codex: { label: "Codex", desc: "Codex tips", color: "mondrian-block-red" },
-  skills: { label: "Skills", desc: "Codex Skills", color: "mondrian-block-blue" },
-  "ai-tools": { label: "AI", desc: "AI", color: "bg-mondrian-black" },
-  "ai-learning": { label: "", desc: "AI", color: "bg-white" },
+const categoryMeta: Record<string, { label: string; desc: string; icon: string }> = {
+  comfyui: { label: "ComfyUI", desc: "ComfyUI 工作流教程与实战", icon: "🧩" },
+  codex: { label: "Codex", desc: "Codex 开发技巧与指南", icon: "🤖" },
+  skills: { label: "Skills", desc: "Codex Skills 扩展指南", icon: "⚡" },
+  "ai-tools": { label: "AI 工具", desc: "AI 工具评测与使用", icon: "🛠" },
+  "ai-learning": { label: "AI 学习", desc: "AI 学习笔记与心得", icon: "📚" },
 };
 
 const meta = categoryMeta[category!];
@@ -24,42 +24,36 @@ const meta = categoryMeta[category!];
 
 <BaseLayout title={meta.label} description={meta.desc}>
   <section class="max-w-7xl mx-auto px-6 py-12">
-    <div class="flex items-center gap-4 mb-8">
-      <div class={`${meta.color} w-8 h-8 mondrian-border`}></div>
-      <div>
-        <h1 class="text-3xl font-bold">{meta.label}</h1>
-        <p class="text-mondrian-black/50 mt-1">{meta.desc}</p>
-      </div>
+    <div class="mb-10">
+      <div class="text-3xl mb-3">{meta.icon}</div>
+      <h1 class="text-3xl font-bold text-text-primary">{meta.label}</h1>
+      <p class="text-text-secondary mt-2">{meta.desc}</p>
+      <div class="mt-6 h-px bg-gradient-to-r from-gold/50 to-transparent"></div>
     </div>
 
-    <div class="flex h-1 mb-10"><div class={`${meta.color} flex-1`}></div></div>
-
     {posts.length === 0 ? (
-      <div class="text-center py-20 bg-white mondrian-border">
-        <p class="text-mondrian-black/50">No posts yet.</p>
+      <div class="text-center py-20 dark-card">
+        <p class="text-text-secondary">暂无文章。</p>
       </div>
     ) : (
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {posts.map(post => (
-          <a href={`/blog/${post.id}`} class="block bg-white mondrian-border hover:translate-y-[-2px] transition-transform">
-            <div class="p-5">
-              <div class={`${meta.color} h-1.5 mb-4`}></div>
-              <h3 class="text-lg font-bold mb-2">{post.data.title}</h3>
-              <p class="text-sm text-mondrian-black/60 line-clamp-2">{post.data.description}</p>
-              <time class="text-xs text-mondrian-black/40 mt-3 block">
-                {post.data.date.toLocaleDateString("zh-CN")}
-              </time>
+        {posts.map((post, i) => (
+          <a href={"/blog/"+post.id} class="dark-card p-5 group" style={"animation: fadeInUp 0.5s ease-out forwards;animation-delay:"+(i*0.08)+"s;opacity:0"}>
+            <h3 class="text-lg font-bold mb-2 text-text-primary group-hover:text-gold transition-colors">{post.data.title}</h3>
+            <p class="text-sm text-text-secondary line-clamp-2 mb-4">{post.data.description}</p>
+            <div class="flex items-center gap-2">
+              {post.data.tags.slice(0, 3).map(tag => (<span class="tag">{tag}</span>))}
             </div>
+            <time class="text-xs text-text-secondary mt-3 block">
+              {post.data.date.toLocaleDateString("zh-CN")}
+            </time>
           </a>
         ))}
       </div>
     )}
 
-    <a href="/" class="inline-flex items-center gap-2 text-sm font-medium mondrian-border px-4 py-2 mt-8 hover:bg-mondrian-black hover:text-white transition-colors">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path d="M10 4 L5 8 L10 12" />
-      </svg>
-      
+    <a href="/" class="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-gold border border-dark-border px-4 py-2 rounded-md mt-8 transition-all hover:border-gold">
+      ← 返回首页
     </a>
   </section>
 </BaseLayout>

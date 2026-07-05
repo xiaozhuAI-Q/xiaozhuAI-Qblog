@@ -2,51 +2,37 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="mondrian-border-t bg-mondrian-black text-mondrian-cream mt-20">
-  <div class="flex h-3">
-    <div class="mondrian-block-red flex-1"></div>
-    <div class="bg-white flex-[0.5]"></div>
-    <div class="mondrian-block-yellow flex-[1.5]"></div>
-    <div class="mondrian-block-blue flex-[0.7]"></div>
-    <div class="bg-white flex-[0.3]"></div>
-  </div>
-
+<footer class="border-t border-dark-border mt-20 bg-dark-card/50">
   <div class="max-w-7xl mx-auto px-6 py-12">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
-        <div class="grid grid-cols-2 gap-[2px] w-8 h-8 mb-3">
-          <div class="mondrian-block-red"></div>
-          <div class="mondrian-block-blue"></div>
-          <div class="bg-mondrian-cream" style="border:1px solid #555"></div>
-          <div class="mondrian-block-yellow"></div>
-        </div>
-        <h3 class="text-lg font-bold mb-2">AI<span class="text-mondrian-red">Grid</span></h3>
-        <p class="text-sm text-mondrian-cream/60 leading-relaxed">AI</p>
+        <h3 class="text-lg font-bold mb-2">小猪AI<span class="text-gold">-Blog</span></h3>
+        <p class="text-sm text-text-secondary leading-relaxed">探索 AI 学习与创作的前沿</p>
       </div>
       <div>
-        <h4 class="text-sm font-semibold uppercase tracking-wider mb-3 text-mondrian-cream/50"></h4>
+        <h4 class="text-sm font-semibold uppercase tracking-wider mb-3 text-text-secondary">分类</h4>
         <ul class="space-y-2">
-          <li><a href="/category/comfyui" class="text-sm text-mondrian-cream/70 hover:text-mondrian-yellow transition-colors">ComfyUI</a></li>
-          <li><a href="/category/codex" class="text-sm text-mondrian-cream/70 hover:text-mondrian-red transition-colors">Codex</a></li>
-          <li><a href="/category/skills" class="text-sm text-mondrian-cream/70 hover:text-mondrian-blue transition-colors">Skills</a></li>
-          <li><a href="/category/ai-tools" class="text-sm text-mondrian-cream/70 hover:text-mondrian-yellow transition-colors"></a></li>
+          <li><a href="/category/comfyui" class="text-sm text-text-secondary hover:text-gold transition-colors">ComfyUI</a></li>
+          <li><a href="/category/codex" class="text-sm text-text-secondary hover:text-accent transition-colors">Codex</a></li>
+          <li><a href="/category/skills" class="text-sm text-text-secondary hover:text-green-400 transition-colors">Skills</a></li>
+          <li><a href="/category/ai-tools" class="text-sm text-text-secondary hover:text-gold transition-colors">AI 工具</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-sm font-semibold uppercase tracking-wider mb-3 text-mondrian-cream/50"></h4>
+        <h4 class="text-sm font-semibold uppercase tracking-wider mb-3 text-text-secondary">导航</h4>
         <ul class="space-y-2">
-          <li><a href="/about" class="text-sm text-mondrian-cream/70 hover:text-mondrian-cream transition-colors"></a></li>
-          <li><a href="/" class="text-sm text-mondrian-cream/70 hover:text-mondrian-cream transition-colors"></a></li>
+          <li><a href="/about" class="text-sm text-text-secondary hover:text-text-primary transition-colors">关于我们</a></li>
+          <li><a href="/" class="text-sm text-text-secondary hover:text-text-primary transition-colors">首页</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-10 pt-6 mondrian-border-t border-mondrian-cream/15 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p class="text-xs text-mondrian-cream/40">
-        &copy; {year} AIGrid. Built with Astro. Inspired by Piet Mondrian.
+    <div class="mt-10 pt-6 border-t border-dark-border flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-xs text-text-secondary">
+        &copy; {year} 小猪AI-Blog. Built with Astro.
       </p>
       <div class="flex gap-4">
-        <a href="/rss.xml" class="text-xs text-mondrian-cream/40 hover:text-mondrian-yellow transition-colors">RSS</a>
+        <a href="/rss.xml" class="text-xs text-text-secondary hover:text-gold transition-colors">RSS</a>
       </div>
     </div>
   </div>

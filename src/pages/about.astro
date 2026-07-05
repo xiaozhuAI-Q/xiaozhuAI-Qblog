@@ -2,47 +2,42 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="" description="About AIGrid">
+<BaseLayout title="关于" description="About 小猪AI-Blog">
   <section class="max-w-4xl mx-auto px-6 py-16">
-    <div class="flex items-center gap-4 mb-10">
-      <div class="mondrian-block-red w-8 h-8"></div>
-      <div class="mondrian-block-blue w-8 h-8"></div>
-      <div class="mondrian-block-yellow w-8 h-8"></div>
-      <h1 class="text-3xl font-bold"></h1>
+    <div class="mb-10">
+      <h1 class="text-3xl font-bold text-text-primary mb-2">关于 小猪AI-Blog</h1>
+      <p class="text-text-secondary">AI 学习与创作的前沿阵地</p>
+      <div class="mt-4 h-px bg-gradient-to-r from-gold/50 to-transparent"></div>
     </div>
 
-    <div class="bg-white mondrian-border p-8 md:p-10">
-      <div class="prose-mondrian">
-        <h2></h2>
-        <p>AIGrid AI</p>
-        <p>AI</p>
+    <div class="dark-card p-8 md:p-10">
+      <div class="prose-moon">
+        <h2>关于本站</h2>
+        <p>小猪AI-Blog 是一个专注于 AI 学习与创作的博客，致力于分享 ComfyUI 工作流、Codex 开发技巧以及 AI 工具的使用心得。</p>
+        <p>无论你是 AI 绘画的爱好者，还是想用 Codex 提升开发效率的工程师，这里都有适合你的内容。</p>
 
-        <h2></h2>
+        <h2>主要内容</h2>
         <ul>
-          <li><strong>ComfyUI</strong>node-based workflow</li>
-          <li><strong>Codex</strong>OpenAIagent</li>
-          <li><strong>Skills</strong>Codex</li>
-          <li><strong>AI</strong></li>
+          <li><strong>ComfyUI</strong> — 节点式 AI 图像生成工作流教程</li>
+          <li><strong>Codex</strong> — OpenAI 的 AI 编程助手使用指南</li>
+          <li><strong>Skills</strong> — Codex 扩展技能安装与开发</li>
+          <li><strong>AI 工具与学习</strong> — 各类 AI 工具的评测与学习笔记</li>
         </ul>
 
-        <h2></h2>
+        <h2>技术栈</h2>
         <ul>
-          <li>Astro</li>
-          <li>Tailwind CSS</li>
-          <li>Vercel</li>
-          <li>Piet Mondrian</li>
+          <li>Astro — 静态站点生成框架</li>
+          <li>Tailwind CSS — 原子化 CSS 框架</li>
+          <li>Vercel — 部署与托管平台</li>
         </ul>
 
-        <h2></h2>
-        <p>AI</p>
+        <h2>联系</h2>
+        <p>如果你有任何问题、建议或合作意向，欢迎通过 GitHub Issues 与我们联系。</p>
       </div>
     </div>
 
-    <div class="grid grid-cols-8 gap-0 mt-10 h-16">
-      <div class="col-span-3 mondrian-block-red"></div>
-      <div class="col-span-2 bg-white mondrian-border" style="border-width:0 3px"></div>
-      <div class="col-span-1 mondrian-block-yellow"></div>
-      <div class="col-span-2 mondrian-block-blue"></div>
+    <div class="mt-10 text-center">
+      <p class="text-gold text-lg">保持探索，保持好奇 🚀</p>
     </div>
   </section>
 </BaseLayout>

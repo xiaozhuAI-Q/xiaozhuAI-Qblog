@@ -1,4 +1,4 @@
-﻿$watcher = [System.IO.FileSystemWatcher]::new("E:\my-web\codex")
+$watcher = [System.IO.FileSystemWatcher]::new("E:\my-web\codex-blog")
 $watcher.IncludeSubdirectories = $true
 $watcher.EnableRaisingEvents = $false
 
@@ -23,18 +23,18 @@ foreach ($evt in @("Changed", "Created", "Deleted", "Renamed")) {
 $watcher.EnableRaisingEvents = $true
 
 Write-Output "Auto-commit watcher started"
-Write-Output "Watching: E:\my-web\codex"
+Write-Output "Watching: E:\my-web\codex-blog"
 Write-Output "Debounce: $debounceSeconds s"
 
 while ($true) {
     Start-Sleep -Seconds 1
     if ($global:lastChange -and ((Get-Date) - $global:lastChange).TotalSeconds -ge $debounceSeconds) {
         $global:lastChange = $null
-        $status = git -C "E:\my-web\codex" status --porcelain
+        $status = git -C "E:\my-web\codex-blog" status --porcelain
         if ($status) {
-            git -C "E:\my-web\codex" add -A 2>&1 | Out-Null
+            git -C "E:\my-web\codex-blog" add -A 2>&1 | Out-Null
             $msg = "auto: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
-            git -C "E:\my-web\codex" commit -m $msg 2>&1
+            git -C "E:\my-web\codex-blog" commit -m $msg 2>&1
             Write-Output "[$(Get-Date -Format 'HH:mm:ss')] Auto-committed"
         }
     }

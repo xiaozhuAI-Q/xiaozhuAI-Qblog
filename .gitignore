@@ -6,3 +6,16 @@ dist/
 !.env.example
 .DS_Store
 *.log
+chat-history-*.md
+fixed-home.png
+homepage-full.png
+homepage-screenshot.png
+new-about.png
+new-home.png
+new-home2.png
+preview-about.png
+preview-blog.png
+preview-home.png
+v3-home.png
+ref-aitudou.png
+reference-screenshot.png

@@ -4,12 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        "mondrian-red": "#E31E24",
-        "mondrian-blue": "#1D4F91",
-        "mondrian-yellow": "#F5D000",
-        "mondrian-black": "#1A1A1A",
-        "mondrian-white": "#F7F5F0",
-        "mondrian-cream": "#F5F0E8",
+        dark: "#0a0a0f",
+        "dark-card": "#14141f",
+        "dark-border": "#1e1e2e",
+        gold: "#c9a84c",
+        "gold-light": "#e2c97e",
+        accent: "#5b9bd5",
+        "text-primary": "#e8e6e3",
+        "text-secondary": "#a1a1aa",
       },
       fontFamily: {
         sans: ["Noto Sans SC", "Inter", "system-ui", "sans-serif"],
