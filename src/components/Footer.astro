@@ -1,5 +1,6 @@
 ﻿---
 const year = new Date().getFullYear();
+import { u } from "../lib/url";
 ---
 
 <footer class="border-t border-dark-border mt-20 bg-dark-card/50">
@@ -12,17 +13,17 @@ const year = new Date().getFullYear();
       <div>
         <h4 class="text-sm font-semibold uppercase tracking-wider mb-3 text-text-secondary">分类</h4>
         <ul class="space-y-2">
-          <li><a href="/category/comfyui" class="text-sm text-text-secondary hover:text-gold transition-colors">ComfyUI</a></li>
-          <li><a href="/category/codex" class="text-sm text-text-secondary hover:text-accent transition-colors">Codex</a></li>
-          <li><a href="/category/skills" class="text-sm text-text-secondary hover:text-green-400 transition-colors">Skills</a></li>
-          <li><a href="/category/ai-tools" class="text-sm text-text-secondary hover:text-gold transition-colors">AI 工具</a></li>
+          <li><a href={u("/category/comfyui")} class="text-sm text-text-secondary hover:text-gold transition-colors">ComfyUI</a></li>
+          <li><a href={u("/category/codex")} class="text-sm text-text-secondary hover:text-accent transition-colors">Codex</a></li>
+          <li><a href={u("/category/skills")} class="text-sm text-text-secondary hover:text-green-400 transition-colors">Skills</a></li>
+          <li><a href={u("/category/ai-tools")} class="text-sm text-text-secondary hover:text-gold transition-colors">AI 工具</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-sm font-semibold uppercase tracking-wider mb-3 text-text-secondary">导航</h4>
         <ul class="space-y-2">
-          <li><a href="/about" class="text-sm text-text-secondary hover:text-text-primary transition-colors">关于我们</a></li>
-          <li><a href="/" class="text-sm text-text-secondary hover:text-text-primary transition-colors">首页</a></li>
+          <li><a href={u("/about")} class="text-sm text-text-secondary hover:text-text-primary transition-colors">关于我们</a></li>
+          <li><a href={u("/")} class="text-sm text-text-secondary hover:text-text-primary transition-colors">首页</a></li>
         </ul>
       </div>
     </div>
@@ -32,7 +33,7 @@ const year = new Date().getFullYear();
         &copy; {year} 小猪AI-Blog. Built with Astro.
       </p>
       <div class="flex gap-4">
-        <a href="/rss.xml" class="text-xs text-text-secondary hover:text-gold transition-colors">RSS</a>
+        <a href={u("/rss.xml")} class="text-xs text-text-secondary hover:text-gold transition-colors">RSS</a>
       </div>
     </div>
   </div>

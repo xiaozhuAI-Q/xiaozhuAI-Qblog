@@ -2,7 +2,8 @@
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://xiaozhu-ai-blog.cn',
+  site: 'https://xiaozhuai-q.github.io',
+  base: '/xiaozhuAI-Qblog/',
   integrations: [tailwind()],
   markdown: {
     shikiConfig: {

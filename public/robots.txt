@@ -1,4 +1,4 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: https://xiaozhu-ai-blog.cn/sitemap.xml
+Sitemap: https://xiaozhuai-q.github.io/xiaozhuAI-Qblog/sitemap.xml

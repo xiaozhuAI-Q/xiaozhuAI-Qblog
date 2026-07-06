@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { u } from "../lib/url";
 ---
 
 <BaseLayout title="404 - 页面未找到" description="您访问的页面不存在">
@@ -13,10 +14,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h1 class="text-5xl font-bold mb-4">404</h1>
     <p class="text-lg text-mondrian-black/50 mb-8">抱歉，您访问的页面不存在或已被移动。</p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href="/" class="mondrian-border px-6 py-3 font-semibold bg-mondrian-black text-white hover:bg-mondrian-red transition-colors">
+      <a href={u("/")} class="mondrian-border px-6 py-3 font-semibold bg-mondrian-black text-white hover:bg-mondrian-red transition-colors">
         返回首页
       </a>
-      <a href="/about" class="mondrian-border px-6 py-3 font-semibold bg-white hover:bg-mondrian-yellow transition-colors">
+      <a href={u("/about")} class="mondrian-border px-6 py-3 font-semibold bg-white hover:bg-mondrian-yellow transition-colors">
         关于我们
       </a>
     </div>

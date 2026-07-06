@@ -1,6 +1,7 @@
 ﻿---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { u } from "../../lib/url";
 
 export async function getStaticPaths() {
   const categories = ["comfyui", "codex", "skills", "ai-tools", "ai-learning"];
@@ -38,7 +39,7 @@ const meta = categoryMeta[category!];
     ) : (
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {posts.map((post, i) => (
-          <a href={"/blog/"+post.id} class="dark-card p-5 group" style={"animation: fadeInUp 0.5s ease-out forwards;animation-delay:"+(i*0.08)+"s;opacity:0"}>
+          <a href={u("/blog/"+post.id)} class="dark-card p-5 group" style={"animation: fadeInUp 0.5s ease-out forwards;animation-delay:"+(i*0.08)+"s;opacity:0"}>
             <h3 class="text-lg font-bold mb-2 text-text-primary group-hover:text-gold transition-colors">{post.data.title}</h3>
             <p class="text-sm text-text-secondary line-clamp-2 mb-4">{post.data.description}</p>
             <div class="flex items-center gap-2">
@@ -52,7 +53,7 @@ const meta = categoryMeta[category!];
       </div>
     )}
 
-    <a href="/" class="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-gold border border-dark-border px-4 py-2 rounded-md mt-8 transition-all hover:border-gold">
+    <a href={u("/")} class="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-gold border border-dark-border px-4 py-2 rounded-md mt-8 transition-all hover:border-gold">
       ← 返回首页
     </a>
   </section>

@@ -1,6 +1,7 @@
 ﻿---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { u } from "../../lib/url";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -47,7 +48,7 @@ const categoryMeta: Record<string, string> = {
 
     <div class="mt-12 mb-8 h-px bg-gradient-to-r from-transparent via-dark-border to-gold/40"></div>
 
-    <a href="/" class="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-gold border border-dark-border px-4 py-2 rounded-md transition-all hover:border-gold">
+    <a href={u("/")} class="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-gold border border-dark-border px-4 py-2 rounded-md transition-all hover:border-gold">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
         <path d="M10 4 L5 8 L10 12" />
       </svg>

@@ -1,5 +1,10 @@
 ﻿---
-const currentPath = Astro.url.pathname;
+import { u } from "../lib/url";
+
+// Normalize the current path by stripping the configured base and trailing slash,
+// so active-link detection works identically in dev and on GitHub Pages.
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname.replace(base, "/").replace(/\/+$/, "") || "/";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/category/comfyui", label: "ComfyUI" },
@@ -12,6 +17,7 @@ const navItems = [
 <header class="sticky top-0 z-50 bg-dark/80 backdrop-blur-md border-b border-dark-border">
   <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
     <a href="/" class="flex items-center gap-3 no-underline hover:no-underline group">
+    <a href={u("/")} class="flex items-center gap-3 no-underline hover:no-underline group">
       <span class="text-xl font-bold tracking-tight">
         小猪AI<span class="text-text-secondary font-medium">-</span><span class="text-gold">Blog</span>
       </span>
@@ -19,11 +25,12 @@ const navItems = [
 
     <nav class="hidden md:flex items-center gap-1">
       {navItems.map(item => {
-        const isActive = currentPath === item.href;
+        const itemPath = item.href.replace(/\/+$/, "") || "/";
+        const isActive = item.href === "/" ? currentPath === "/" : currentPath === itemPath;
         const cls = isActive
           ? "px-3 py-2 text-sm font-medium text-gold bg-gold/10 rounded-md transition-colors"
           : "px-3 py-2 text-sm font-medium text-text-secondary hover:text-gold rounded-md transition-colors";
-        return <a href={item.href} class={cls}>{item.label}</a>;
+        return <a href={u(item.href)} class={cls}>{item.label}</a>;
       })}
     </nav>
 
